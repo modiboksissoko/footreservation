@@ -62,7 +62,6 @@ L'application répond à deux besoins métier complémentaires :
   "creneaux_ouverture": ["10:00", "11:30", "14:00", "15:30", "17:00", "18:30", "20:00", "21:30"],
   "note_moyenne": 4.8
 }
-      "allergenes": []
     }
   ],
   "note_moyenne": 4.7
