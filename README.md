@@ -26,7 +26,7 @@ L'application répond à deux besoins métier complémentaires :
                      |  Service Réservation  |  ─────────>  |    Base Redis     |
                      |  (Node.js / FastAPI)  |              | (verrous & dispo) |
                      +-----------------------+              +-------------------+
-
+```
 
 
 🔹 Service 1 : Catalogue & Terrains (service-catalogue)
