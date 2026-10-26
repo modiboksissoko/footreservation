@@ -1,10 +1,10 @@
-# ⚽ Foot — Catalogue de Terrains de Foot & Réservations NoSQL
+#  Foot — Catalogue de Terrains de Foot & Réservations NoSQL
 
 **Foot** est une application web basée sur une architecture **microservices** démontrant l'utilisation complémentaire de deux bases de données NoSQL : **MongoDB** (orientée document) et **Redis** (clé-valeur / in-memory).
 
 ---
 
-## 📌 1. Vue d'ensemble du projet
+##  1. Vue d'ensemble du projet
 
 L'application répond à deux besoins métier complémentaires :
 
@@ -13,7 +13,7 @@ L'application répond à deux besoins métier complémentaires :
 
 ---
 
-## 🏗️ 2. Architecture des Microservices
+##  2. Architecture des Microservices
 
 ```text
                      +-----------------------+              +-------------------+
@@ -26,6 +26,9 @@ L'application répond à deux besoins métier complémentaires :
                      |  Service Réservation  |  ─────────>  |    Base Redis     |
                      |  (Node.js / FastAPI)  |              | (verrous & dispo) |
                      +-----------------------+              +-------------------+
+
+
+
 🔹 Service 1 : Catalogue & Terrains (service-catalogue)
 Base de données : MongoDB
 
@@ -40,8 +43,8 @@ Rôle : Gestion des créneaux horaires, contrôle de la disponibilité des terra
 
 Pourquoi Redis ? La réservation d'un créneau unique nécessite des opérations atomiques (SETNX ou décrémentation) en mémoire vive avec une latence minimale pour éviter que deux utilisateurs ne réservent le même terrain au même moment (double-booking).
 
-🗄️ 3. Modélisation des Données
-📄 Document MongoDB — Collection terrains
+##  3. Modélisation des Données
+ Document MongoDB — Collection terrains
 JSON
 {
   "_id": "60d5ec49f1a2c80015f8e4a1",
@@ -74,7 +77,7 @@ JSON
   ],
   "note_moyenne": 4.8
 }
-📄 Document MongoDB — Collection joueurs
+ Document MongoDB — Collection joueurs
 JSON
 {
   "_id": "USR-1001",
@@ -96,7 +99,7 @@ JSON
   "date_inscription": "2026-09-15",
   "statut": "ACTIF"
 }
-📄 Document MongoDB — Collection matchs
+ Document MongoDB — Collection matchs
 JSON
 {
   "_id": "MATCH-2026-0042",
@@ -112,7 +115,7 @@ JSON
   "statut": "OUVERT",
   "niveau_requis": "Intermediaire"
 }
-📄 Document MongoDB — Collection reservations
+ Document MongoDB — Collection reservations
 JSON
 {
   "_id": "RES-2026-0158",
