@@ -66,3 +66,114 @@ L'application répond à deux besoins métier complémentaires :
   ],
   "note_moyenne": 4.7
 }
+
+
+```
+
+### 📄 Document MongoDB — Collection `joueurs`
+
+```json
+
+{
+  "_id": "USR-1001",
+  "nom": "Gomez",
+  "prenom": "Esteban",
+  "email": "esteban.gomez@email.com",
+  "telephone": "0612345678",
+  "profil": {
+    "poste": "Milieu",
+    "niveau": "Intermediaire",
+    "pied_fort": "Droit"
+  },
+  "statistiques": {
+    "matchs_joues": 24,
+    "buts": 12,
+    "passes_decisives": 8
+  },
+  "note_moyenne": 4.6,
+  "date_inscription": "2026-09-15",
+  "statut": "ACTIF"
+}
+
+
+
+```
+
+### 📄 Document MongoDB — Collection `matchs`
+
+```json
+
+{
+  "_id": "MATCH-2026-0042",
+  "nom": "Match du samedi soir",
+  "format": "5v5",
+  "date": "2026-10-10",
+  "heure_debut": "18:30",
+  "duree_minutes": 90,
+  "terrain_id": "60d5ec49f1a2c80015f8e4a1",
+  "organisateur_id": "USR-1001",
+  "nombre_joueurs_max": 10,
+  "nombre_joueurs_actuels": 7,
+  "statut": "OUVERT",
+  "niveau_requis": "Intermediaire"
+}
+
+
+
+```
+
+### 📄 Document MongoDB — Collection `reservations`
+
+```json
+
+
+{
+  "_id": "RES-2026-0158",
+  "match_id": "MATCH-2026-0042",
+  "joueur_id": "USR-1001",
+  "date_reservation": "2026-10-07T12:20:00",
+  "statut": "CONFIRMEE",
+  "paiement": {
+    "statut": "PAYE",
+    "montant": 8.0,
+    "methode": "CARTE"
+  }
+}
+
+
+
+
+
+```
+
+### 📄 Document MongoDB — Collection `equipes`
+
+```json
+
+{
+  "_id": "TEAM-2026-0042-A",
+  "match_id": "MATCH-2026-0042",
+  "nom": "Equipe A",
+  "couleur": "Rouge",
+  "joueurs": [
+    {
+      "joueur_id": "USR-1001",
+      "poste": "Milieu"
+    },
+    {
+      "joueur_id": "USR-1007",
+      "poste": "Attaquant"
+    },
+    {
+      "joueur_id": "USR-1012",
+      "poste": "Gardien"
+    }
+  ],
+  "statut": "PRETE"
+}
+
+
+
+
+
+
