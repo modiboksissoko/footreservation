@@ -163,3 +163,31 @@ Pourquoi Redis ? La réservation d'un créneau unique nécessite des opérations
 }
 
 ```
+
+
+```JSON
+  {
+    "nom": "BookingRequested",
+    "emmeteur": "booking-service",
+    "recepteur": "payment-service",
+    "data": { "bookingId": "b-1", "userId": "u-1", "amount": 24.0 }
+  }
+```
+
+```JSON
+  {
+    "nom": "PaymentConfirmed",
+    "emmeteur": "payment-service",
+    "recepteur": "booking-service",
+    "data": { "bookingId": "b-1", "field": "status", "newValue": "PAID" }
+  }
+```
+
+```JSON
+  {
+    "nom": "BookingConfirmed",
+    "emmeteur": "booking-service",
+    "recepteur": "notification-service",
+    "data": { "bookingId": "b-1", "email": "a@b.fr", "courtId": "c-1", "date": "2026-11-15", "startTime": "18:00" }
+  }
+```
