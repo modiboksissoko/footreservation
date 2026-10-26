@@ -45,7 +45,7 @@ Pourquoi Redis ? La réservation d'un créneau unique nécessite des opérations
 
 ##  3. Modélisation des Données
  Document MongoDB — Collection terrains
-JSON
+```JSON
 {
   "_id": "60d5ec49f1a2c80015f8e4a1",
   "nom": "Terrain Arena 5 - Indoor",
@@ -77,8 +77,10 @@ JSON
   ],
   "note_moyenne": 4.8
 }
+```
  Document MongoDB — Collection joueurs
-JSON
+
+```JSON
 {
   "_id": "USR-1001",
   "nom": "Gomez",
@@ -99,8 +101,10 @@ JSON
   "date_inscription": "2026-09-15",
   "statut": "ACTIF"
 }
+```
  Document MongoDB — Collection matchs
-JSON
+
+```JSON
 {
   "_id": "MATCH-2026-0042",
   "nom": "Match du samedi soir",
@@ -115,8 +119,10 @@ JSON
   "statut": "OUVERT",
   "niveau_requis": "Intermediaire"
 }
+```
  Document MongoDB — Collection reservations
-JSON
+
+```JSON
 {
   "_id": "RES-2026-0158",
   "match_id": "MATCH-2026-0042",
@@ -129,8 +135,11 @@ JSON
     "methode": "CARTE"
   }
 }
+
+```
 📄 Document MongoDB — Collection equipes
-JSON
+
+```JSON
 {
   "_id": "TEAM-2026-0042-A",
   "match_id": "MATCH-2026-0042",
@@ -152,3 +161,5 @@ JSON
   ],
   "statut": "PRETE"
 }
+
+```
