@@ -1,0 +1,179 @@
+/* ---------- Palette : le terrain et ses accessoires ---------- */
+:root {
+  --craie: #f3f6f2;
+  --papier: #ffffff;
+  --gazon: #17653a;
+  --gazon-fonce: #0f3f25;
+  --gazon-clair: #dcebe0;
+  --carton-jaune: #f2c200;
+  --carton-rouge: #c9301c;
+  --encre: #17221b;
+  --encre-douce: #526057;
+  --trait: #cfdad2;
+  --rayon: 6px;
+  --police-titre: "Barlow Condensed", "Arial Narrow", sans-serif;
+  --police-texte: "Source Sans 3", system-ui, sans-serif;
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  background: var(--craie);
+  color: var(--encre);
+  font-family: var(--police-texte);
+  font-size: 1.0625rem;
+  line-height: 1.5;
+}
+
+h1, h2, h3 {
+  font-family: var(--police-titre);
+  font-weight: 700;
+  line-height: 1.1;
+  margin: 0 0 0.5rem;
+}
+h1 { font-size: clamp(2.4rem, 6vw, 3.75rem); letter-spacing: 0.01em; }
+h2 { font-size: 1.65rem; }
+h3 { font-size: 1.3rem; }
+p { margin: 0 0 0.75rem; max-width: 70ch; }
+a { color: var(--gazon); }
+
+:focus-visible { outline: 3px solid var(--carton-jaune); outline-offset: 2px; }
+
+/* ---------- Barre de navigation ---------- */
+.barre {
+  display: flex; flex-wrap: wrap; align-items: center; gap: 1rem 2rem;
+  padding: 0.75rem clamp(1rem, 4vw, 3rem);
+  background: var(--gazon-fonce); color: #fff;
+}
+.logo {
+  font-family: var(--police-titre); font-weight: 700; font-size: 1.7rem;
+  color: #fff; text-decoration: none;
+}
+.logo span { color: var(--carton-jaune); }
+.barre nav { display: flex; gap: 1.25rem; flex: 1; }
+.barre nav a { color: #d6e6db; text-decoration: none; padding: 0.25rem 0; border-bottom: 2px solid transparent; }
+.barre nav a.active { color: #fff; border-bottom-color: var(--carton-jaune); }
+.barre-compte { display: flex; align-items: center; gap: 0.75rem; }
+.barre-nom { color: #d6e6db; }
+
+.contenu { min-height: 70vh; }
+
+/* ---------- Boutons ---------- */
+.bouton {
+  display: inline-block; font: inherit; font-weight: 600; text-decoration: none; text-align: center;
+  padding: 0.6rem 1.1rem; border: 2px solid transparent; border-radius: var(--rayon); cursor: pointer;
+}
+.bouton:disabled { opacity: 0.55; cursor: not-allowed; }
+.bouton-carton { background: var(--carton-jaune); color: var(--encre); }
+.bouton-carton:hover:not(:disabled) { background: #ffd21f; }
+.bouton-gazon { background: var(--gazon); color: #fff; }
+.bouton-gazon:hover:not(:disabled) { background: var(--gazon-fonce); }
+.bouton-rouge { background: transparent; color: var(--carton-rouge); border-color: var(--carton-rouge); }
+.bouton-rouge:hover:not(:disabled) { background: var(--carton-rouge); color: #fff; }
+.bouton-discret { background: transparent; color: #fff; border-color: #ffffff55; }
+.bouton-discret:hover { border-color: #fff; }
+
+/* ---------- Bandeau de recherche (terrain vu de dessus) ---------- */
+.bandeau {
+  position: relative; overflow: hidden;
+  background: var(--gazon); color: #fff;
+  padding: clamp(2rem, 6vw, 4rem) clamp(1rem, 4vw, 3rem) 2.5rem;
+}
+.bandeau-lignes {
+  position: absolute; inset: 0; width: 100%; height: 100%;
+  fill: none; stroke: #ffffff; stroke-opacity: 0.22; stroke-width: 2;
+}
+.bandeau-texte, .recherche { position: relative; }
+.bandeau-texte p { color: #e3f0e7; font-size: 1.15rem; }
+
+.recherche {
+  display: grid; gap: 0.75rem 1rem; align-items: end; margin-top: 1.5rem;
+  grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+  background: var(--papier); color: var(--encre);
+  padding: 1.25rem; border-radius: var(--rayon);
+}
+
+/* ---------- Formulaires ---------- */
+label { display: flex; flex-direction: column; gap: 0.25rem; font-weight: 600; font-size: 0.95rem; }
+input, select {
+  font: inherit; font-weight: 400; padding: 0.55rem 0.7rem; color: var(--encre);
+  border: 1.5px solid var(--trait); border-radius: var(--rayon); background: #fff;
+}
+input:focus, select:focus { border-color: var(--gazon); }
+fieldset { border: 1.5px solid var(--trait); border-radius: var(--rayon); padding: 0.75rem 1rem; margin: 0; }
+legend { font-weight: 600; padding: 0 0.4rem; }
+.choix { flex-direction: row; align-items: center; gap: 0.6rem; font-weight: 400; padding: 0.25rem 0; }
+.choix input { width: 1.1rem; height: 1.1rem; accent-color: var(--gazon); }
+.deux-colonnes { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+
+.carte-formulaire {
+  max-width: 34rem; margin: 2.5rem auto; padding: 2rem;
+  background: var(--papier); border: 1.5px solid var(--trait); border-radius: var(--rayon);
+}
+.carte-formulaire form { display: flex; flex-direction: column; gap: 1rem; }
+.aide { color: var(--encre-douce); margin-top: 1rem; }
+
+.message { padding: 0.7rem 1rem; border-radius: var(--rayon); border-left: 5px solid; margin: 0 0 1rem; }
+.message-erreur { background: #fbe9e6; border-color: var(--carton-rouge); color: #7d1d10; }
+.message-info { background: var(--gazon-clair); border-color: var(--gazon); }
+.message-succes { background: #e6f4d9; border-color: #4c9a1f; color: #254c0b; }
+
+/* ---------- Résultats : une rangée par terrain ---------- */
+.resultats, .page-liste { max-width: 62rem; margin: 0 auto; padding: 2rem clamp(1rem, 4vw, 3rem) 4rem; }
+
+.terrain {
+  background: var(--papier); border: 1.5px solid var(--trait); border-radius: var(--rayon);
+  padding: 1.25rem 1.5rem; margin-bottom: 1.25rem;
+}
+.terrain header p { color: var(--encre-douce); }
+
+.creneaux { list-style: none; display: flex; flex-wrap: wrap; gap: 0.6rem; padding: 0; margin: 0.5rem 0 0; }
+.creneau {
+  font-family: var(--police-titre); font-weight: 700; font-size: 1.5rem; min-width: 5.5rem;
+  padding: 0.35rem 0.9rem; background: #fff; color: var(--gazon-fonce);
+  border: 2px solid var(--gazon); border-radius: var(--rayon); cursor: pointer;
+  display: flex; flex-direction: column; align-items: center; line-height: 1.1;
+}
+.creneau small { font-family: var(--police-texte); font-size: 0.7rem; font-weight: 400; }
+.creneau:hover:not(:disabled) { background: var(--gazon); color: #fff; }
+.creneau:disabled { opacity: 0.5; cursor: wait; }
+
+/* ---------- Listes (réservations, terrains) ---------- */
+.liste-cartes { list-style: none; padding: 0; margin: 1rem 0; display: grid; gap: 0.75rem; }
+.ligne-reservation, .ligne-terrain {
+  display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0.75rem 1.5rem;
+  padding: 1rem 1.25rem; background: var(--papier); border: 1.5px solid var(--trait); border-radius: var(--rayon);
+}
+.ligne-reservation h2, .ligne-terrain h3 { margin: 0; }
+.ligne-reservation p, .ligne-terrain p { margin: 0; color: var(--encre-douce); }
+.ligne-terrain.inactif { opacity: 0.6; }
+.actions { display: flex; flex-wrap: wrap; align-items: flex-end; gap: 0.5rem; }
+.tarif { width: 9rem; }
+
+.badge { display: inline-block; padding: 0.15rem 0.7rem; border-radius: 999px; font-weight: 600; font-size: 0.9rem; }
+.badge-confirmee { background: var(--gazon-clair); color: var(--gazon-fonce); }
+.badge-en_attente { background: #fff1b8; color: #5c4600; }
+.badge-annulee { background: #eceeed; color: var(--encre-douce); }
+
+.formulaire-ligne {
+  display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: 0.75rem 1rem; align-items: end;
+  padding: 1.25rem; margin: 1rem 0 1.5rem; background: var(--gazon-clair); border-radius: var(--rayon);
+}
+.formulaire-ligne h2, .formulaire-ligne h3 { grid-column: 1 / -1; margin: 0; }
+
+/* ---------- Récapitulatif de paiement ---------- */
+.recap { margin: 1.25rem 0; border-top: 1.5px solid var(--trait); }
+.recap div { display: flex; justify-content: space-between; padding: 0.6rem 0; border-bottom: 1.5px solid var(--trait); }
+.recap dt { color: var(--encre-douce); }
+.recap dd { margin: 0; font-weight: 600; }
+.recap-total dd { font-family: var(--police-titre); font-size: 1.8rem; }
+
+@media (max-width: 600px) {
+  .deux-colonnes { grid-template-columns: 1fr; }
+  .carte-formulaire { margin: 1rem; padding: 1.25rem; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * { transition: none !important; animation: none !important; }
+}

@@ -1,0 +1,26 @@
+{
+  "name": "footreservation-backend",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Microservices Node.js / Express / Mongoose, événements via Redis Streams",
+  "engines": { "node": ">=18" },
+  "scripts": {
+    "tous": "node scripts/tous.js",
+    "utilisateurs": "node services/service-utilisateurs/index.js",
+    "terrains": "node services/service-terrains/index.js",
+    "reservations": "node services/service-reservations/index.js",
+    "paiements": "node services/service-paiements/index.js",
+    "notifications": "node services/service-notifications/index.js",
+    "disponibilites": "node services/service-disponibilites/index.js"
+  },
+  "dependencies": {
+    "bcryptjs": "^2.4.3",
+    "cors": "^2.8.5",
+    "express": "^4.21.1",
+    "ioredis": "^5.4.1",
+    "jsonwebtoken": "^9.0.2",
+    "mongoose": "^8.7.2",
+    "nodemailer": "^6.9.15"
+  }
+}
