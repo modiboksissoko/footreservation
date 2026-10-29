@@ -1,0 +1,76 @@
+# Lancement complet : docker compose up --build
+# Application : http://localhost:3000
+x-service: &service
+  restart: unless-stopped
+  depends_on: [mongo, redis]
+  environment: &env
+    MONGO_URL: mongodb://mongo:27017
+    REDIS_URL: redis://redis:6379
+    JWT_SECRET: ${JWT_SECRET:-changez-moi-en-production}
+    TAUX_ECHEC_PAIEMENT: ${TAUX_ECHEC_PAIEMENT:-0}
+    SMTP_HOST: ${SMTP_HOST:-}
+    SMTP_PORT: ${SMTP_PORT:-587}
+    SMTP_UTILISATEUR: ${SMTP_UTILISATEUR:-}
+    SMTP_MOT_DE_PASSE: ${SMTP_MOT_DE_PASSE:-}
+
+services:
+  mongo:
+    image: mongo:7
+    volumes: [donnees-mongo:/data/db]
+    ports: ["27017:27017"]
+
+  redis:
+    image: redis:7-alpine
+    command: ["redis-server", "--appendonly", "yes"]   # persistance : les événements survivent à un redémarrage
+    volumes: [donnees-redis:/data]
+    ports: ["6379:6379"]
+
+  service-utilisateurs:
+    <<: *service
+    build: { context: ./backend, args: { SERVICE: service-utilisateurs } }
+    environment: { <<: *env, PORT: 8081 }
+    ports: ["8081:8081"]
+
+  service-terrains:
+    <<: *service
+    build: { context: ./backend, args: { SERVICE: service-terrains } }
+    environment: { <<: *env, PORT: 8082 }
+    ports: ["8082:8082"]
+
+  service-reservations:
+    <<: *service
+    build: { context: ./backend, args: { SERVICE: service-reservations } }
+    environment: { <<: *env, PORT: 8083 }
+    ports: ["8083:8083"]
+
+  service-paiements:
+    <<: *service
+    build: { context: ./backend, args: { SERVICE: service-paiements } }
+    environment: { <<: *env, PORT: 8084 }
+    ports: ["8084:8084"]
+
+  service-notifications:
+    <<: *service
+    build: { context: ./backend, args: { SERVICE: service-notifications } }
+    environment: { <<: *env, PORT: 8085 }
+    ports: ["8085:8085"]
+
+  service-disponibilites:
+    <<: *service
+    build: { context: ./backend, args: { SERVICE: service-disponibilites } }
+    environment: { <<: *env, PORT: 8086 }
+    ports: ["8086:8086"]
+
+  frontend:
+    build: ./frontend
+    depends_on:
+      - service-utilisateurs
+      - service-terrains
+      - service-reservations
+      - service-paiements
+      - service-disponibilites
+    ports: ["3000:80"]
+
+volumes:
+  donnees-mongo:
+  donnees-redis:

@@ -1,0 +1,25 @@
+﻿# Secrets et variables d'environnement
+.env
+.env.*
+!.env.example
+
+# Dépendances Node.js
+node_modules/
+
+# Fichiers générés
+dist/
+build/
+coverage/
+
+# Journaux
+*.log
+npm-debug.log*
+
+# Système et éditeurs
+.DS_Store
+Thumbs.db
+.vscode/
+
+# Fichiers temporaires
+*.tmp
+*.swp
