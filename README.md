@@ -8,7 +8,6 @@
 > - Achraf MIKIDADI
 > - Joris BRUSA
 >
-> **Enseignant invité sur le dépôt :** `charroux`
 
 ---
 
