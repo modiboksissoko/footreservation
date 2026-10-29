@@ -109,11 +109,7 @@ Un événement indique : l'émetteur, le récepteur, la donnée modifiée et sa 
 **Déroulement d'une réservation :** `CreerReservation` → `ReservationCreee` → `PayerReservation` → `PaiementReussi` → réservation confirmée → `ReservationConfirmee` → email au joueur.
 Si le paiement échoue, la réservation est annulée et le créneau redevient libre.
 
-## 5. Étape 5
-
-_À compléter._
-
-## 6. Projection : service-disponibilites
+## 5. Projection : service-disponibilites
 
 Ce service répond à la question : « quels terrains de foot à 5 sont libres demain soir à Paris ? »
 Il reçoit les événements des terrains et des réservations, et en fait une liste de créneaux d'une heure.
@@ -123,7 +119,7 @@ Il reçoit les événements des terrains et des réservations, et en fait une li
   "CreneauDisponible": {
     "idTerrain": "", "nomTerrain": "", "nomComplexe": "", "ville": "Paris", "format": "FOOT_5",
     "date": "2026-11-05", "heureDebut": "19:00", "heureFin": "20:00", "tarif": 50,
-    "statut": "LIBRE | OCCUPE | INDISPONIBLE"
+    "statut": "LIBRE | EN_ATTENTE | OCCUPE | INDISPONIBLE"
   }
 }
 ```
