@@ -15,7 +15,6 @@ const reservation = creerSchema({
   dateCreation: { type: Date, default: Date.now },
 });
 
-// Garde-fou contre deux réservations simultanées sur le même créneau
 reservation.index(
   { idTerrain: 1, date: 1, heureDebut: 1 },
   { unique: true, partialFilterExpression: { statut: { $in: ["EN_ATTENTE", "CONFIRMEE"] } } }

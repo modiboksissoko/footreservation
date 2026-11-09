@@ -11,7 +11,6 @@ const app = creerApplication(NOM);
 const routeur = Router();
 
 // Commande : PayerReservation  →  événement PaiementReussi ou PaiementEchoue
-// (le paiement est simulé : à remplacer par Stripe, PayPal, etc.)
 routeur.post("/", authentifier, exigerRole("JOUEUR"), asynchrone(async (req, res) => {
   exiger(req.body, ["idReservation", "montant", "moyenPaiement"]);
   const { idReservation, moyenPaiement } = req.body;
@@ -38,7 +37,7 @@ routeur.post("/", authentifier, exigerRole("JOUEUR"), asynchrone(async (req, res
   res.status(202).json(paiement);
 }));
 
-// Commande interne : RembourserPaiement (déclenchée par ReservationAnnulee)
+
 async function rembourser({ donnees }) {
   await ReservationReplique.updateOne({ idReservation: donnees.idReservation }, { statut: "ANNULEE" }, { upsert: true });
   const paiement = await Paiement.findOneAndUpdate(

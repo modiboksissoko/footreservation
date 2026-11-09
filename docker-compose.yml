@@ -21,7 +21,7 @@ services:
 
   redis:
     image: redis:7-alpine
-    command: ["redis-server", "--appendonly", "yes"]   # persistance : les événements survivent à un redémarrage
+    command: ["redis-server", "--appendonly", "yes"]  
     volumes: [donnees-redis:/data]
     ports: ["6379:6379"]
 

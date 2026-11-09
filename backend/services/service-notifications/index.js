@@ -6,7 +6,7 @@ import { Notification, UtilisateurReplique } from "./modele.js";
 const NOM = "service-notifications";
 const app = creerApplication(NOM);
 
-// Sans SMTP_HOST, les emails ne sont pas envoyés : ils sont affichés dans la console.
+
 const transport = process.env.SMTP_HOST
   ? nodemailer.createTransport({
       host: process.env.SMTP_HOST,

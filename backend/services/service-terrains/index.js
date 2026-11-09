@@ -58,7 +58,6 @@ routeur.post("/complexes/:idComplexe/terrains", ...gerant, asynchrone(async (req
     format: terrain.format,
     tarifHoraire: terrain.tarifHoraire,
     actif: terrain.actif,
-    // Données supplémentaires, utiles pour l'affichage et la projection des disponibilités
     nomTerrain: terrain.nom,
     nomComplexe: complexe.nom,
     ville: complexe.ville,
