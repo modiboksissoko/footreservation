@@ -102,14 +102,3 @@ Pour remplir l'application de comptes, de complexes, de terrains et de réservat
 cd backend
 node scripts/donnees-demo.js
 ```
-
-## Limites actuelles
-
-- Le paiement est simulé : aucun prestataire réel n'est branché.
-- Sans configuration SMTP, les emails s'affichent dans les logs au lieu d'être envoyés.
-- Si un service s'arrête entre l'écriture en base et la publication d'un événement, celui-ci est perdu (piste : *outbox pattern*).
-- Pas encore de tests automatisés.
-
-## Équipe
-
-Ricardo ESTEVES DIAS · Modibo Khane SISSOKO · Achraf MIKIDADI · Joris BRUSA
