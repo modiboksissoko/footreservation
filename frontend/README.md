@@ -18,7 +18,6 @@ Le proxy de `vite.config.js` redirige `/api/<service>/...` vers chaque service E
 | `/mes-reservations` | JOUEUR | liste, `AnnulerReservation` |
 | `/gerant` | GERANT | `CreerComplexe`, `AjouterTerrain`, `ModifierTarifTerrain`, `DesactiverTerrain` |
 
-## Endpoints attendus côté back (à implémenter avec Express)
 | Méthode | Chemin (après proxy) | Service |
 |---|---|---|
 | POST | `/inscription` → `{ ... }` | service-utilisateurs |

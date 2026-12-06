@@ -1,154 +1,115 @@
-# FootReservation
+# ⚽ FootReservation
 
-Application web de réservation de terrains de football.
+Application web de réservation de terrains de football, construite en **microservices** qui communiquent par **événements**.
 
-**Équipe :** Ricardo ESTEVES DIAS, Modibo Khane SISSOKO, Achraf MIKIDADI, Joris BRUSA
+Un joueur cherche un terrain libre près de chez lui, le réserve et le paie en ligne. Un gérant de complexe sportif publie ses terrains et gère ses tarifs.
 
-## 1. Le projet
+## Ce que fait l'application
 
-Un joueur cherche un terrain libre (ville, format, date, heure), le réserve et le paie.
-Un gérant de complexe ajoute ses terrains et gère ses tarifs.
+**Pour les joueurs**
+- Rechercher des créneaux libres par ville, format de jeu (foot à 5, 7, 8, 11, futsal), date et plage horaire
+- Réserver un terrain et le payer
+- Suivre ses réservations et les annuler (remboursement automatique si la réservation était payée)
+- Recevoir un email de bienvenue, de confirmation ou d'annulation
 
-**Technologies :** React, Node.js, Express, MongoDB (Mongoose), Redis.
+**Pour les gérants**
+- Créer des complexes et y ajouter des terrains (format, surface, tarif horaire)
+- Modifier un tarif ou désactiver un terrain
 
-Chaque service a sa propre base MongoDB. Les services communiquent par événements via Redis (Redis Streams).
+Les créneaux affichés sont calculés à partir des réservations réelles : un terrain réservé disparaît des résultats, et il réapparaît si la réservation est annulée.
 
-## 2. Services et commandes
+## Technologies
 
-| Service | Rôle |
+| Domaine | Outils |
 |---|---|
-| service-utilisateurs | comptes joueurs et gérants |
-| service-terrains | complexes, terrains, tarifs |
-| service-reservations | réservations |
-| service-paiements | paiements et remboursements |
-| service-notifications | emails |
-| service-disponibilites | recherche des créneaux libres |
+| Interface | React, Vite, React Router |
+| Services | Node.js, Express |
+| Base de données | MongoDB (via Mongoose), une base par service |
+| Événements et cache | Redis (Streams et clés avec expiration) |
+| Authentification | Jetons JWT, mots de passe hachés avec bcrypt |
+| Emails | Nodemailer |
+| Déploiement local | Docker et Docker Compose, Nginx pour servir le front |
 
-```json
-{
-  "service-utilisateurs": ["CreerUtilisateur", "ModifierEmailUtilisateur"],
-  "service-terrains": ["CreerComplexe", "AjouterTerrain", "ModifierTarifTerrain", "DesactiverTerrain"],
-  "service-reservations": ["CreerReservation", "ConfirmerReservation", "AnnulerReservation"],
-  "service-paiements": ["PayerReservation", "RembourserPaiement"],
-  "service-notifications": ["EnvoyerNotification"]
-}
+## Architecture
+
+Six services indépendants, chacun avec sa propre base MongoDB. Ils ne s'appellent jamais directement : tout passe par des événements publiés dans Redis.
+
+```mermaid
+flowchart LR
+    W[Application React] --> U & T & R & P & D
+    U[service-utilisateurs] -- UtilisateurCree --> R[service-reservations]
+    U -- UtilisateurCree --> N[service-notifications]
+    T[service-terrains] -- TerrainCree / TarifModifie / Desactive --> R
+    T -- TerrainCree / TarifModifie / Desactive --> D[service-disponibilites]
+    R -- ReservationCreee --> P[service-paiements]
+    P -- PaiementReussi / PaiementEchoue --> R
+    R -- ReservationConfirmee / Annulee --> N
+    R -- ReservationConfirmee / Annulee --> D
+    R -- ReservationAnnulee --> P
 ```
 
-Exemple de commande :
-```json
-{
-  "commande": "CreerReservation",
-  "donnees": { "idTerrain": "t-1", "date": "2026-11-05", "heureDebut": "19:00", "dureeMinutes": 60 }
-}
-```
-
-## 3. Agrégats
-
-```json
-{
-  "Utilisateur": { "idUtilisateur": "", "nom": "", "prenom": "", "email": "", "role": "JOUEUR | GERANT" },
-  "Complexe": {
-    "idComplexe": "", "nom": "", "ville": "", "idGerant": "",
-    "terrains": [ { "idTerrain": "", "nom": "", "format": "FOOT_5", "tarifHoraire": 50, "actif": true } ]
-  },
-  "Reservation": {
-    "idReservation": "", "idUtilisateur": "", "idTerrain": "", "date": "", "heureDebut": "",
-    "dureeMinutes": 60, "montantTotal": 50, "statut": "EN_ATTENTE | CONFIRMEE | ANNULEE"
-  },
-  "Paiement": { "idPaiement": "", "idReservation": "", "montant": 50, "statut": "REUSSI | ECHOUE | REMBOURSE" },
-  "Notification": { "idNotification": "", "emailDestinataire": "", "type": "CONFIRMATION | ANNULATION | BIENVENUE" }
-}
-```
-
-## 4. Événements et réplicas
-
-`service-reservations` garde une copie des terrains et des utilisateurs, pour ne pas appeler les autres services à chaque réservation.
-
-```json
-{
-  "TerrainReplique": { "idTerrain": "", "format": "", "tarifHoraire": 50, "actif": true },
-  "UtilisateurReplique": { "idUtilisateur": "", "nom": "", "email": "" }
-}
-```
-
-Un événement indique : l'émetteur, le récepteur, la donnée modifiée et sa nouvelle valeur.
-
-**Création du réplica**
-```json
-{
-  "evenement": "TerrainCree",
-  "emetteur": "service-terrains",
-  "recepteurs": ["service-reservations", "service-disponibilites"],
-  "nouvelleValeur": { "idTerrain": "t-1", "format": "FOOT_5", "tarifHoraire": 50, "actif": true }
-}
-```
-
-**Mise à jour du réplica**
-```json
-{
-  "evenement": "TerrainTarifModifie",
-  "emetteur": "service-terrains",
-  "recepteurs": ["service-reservations", "service-disponibilites"],
-  "donneeModifiee": "tarifHoraire",
-  "nouvelleValeur": { "idTerrain": "t-1", "tarifHoraire": 55 }
-}
-```
-
-**Autres événements**
-
-| Événement | Émetteur | Récepteurs |
+| Service | Rôle | Port |
 |---|---|---|
-| UtilisateurCree | service-utilisateurs | service-reservations, service-notifications |
-| UtilisateurEmailModifie | service-utilisateurs | service-reservations, service-notifications |
-| TerrainDesactive | service-terrains | service-reservations, service-disponibilites |
-| ReservationCreee | service-reservations | service-paiements |
-| PaiementReussi / PaiementEchoue | service-paiements | service-reservations |
-| ReservationConfirmee | service-reservations | service-notifications, service-disponibilites |
-| ReservationAnnulee | service-reservations | service-paiements, service-notifications, service-disponibilites |
+| `service-utilisateurs` | Comptes, connexion, rôles joueur et gérant | 8081 |
+| `service-terrains` | Complexes, terrains, tarifs | 8082 |
+| `service-reservations` | Création, confirmation et annulation des réservations | 8083 |
+| `service-paiements` | Paiement et remboursement | 8084 |
+| `service-notifications` | Envoi des emails | 8085 |
+| `service-disponibilites` | Recherche des créneaux libres | 8086 |
 
-**Déroulement d'une réservation :** `CreerReservation` → `ReservationCreee` → `PayerReservation` → `PaiementReussi` → réservation confirmée → `ReservationConfirmee` → email au joueur.
-Si le paiement échoue, la réservation est annulée et le créneau redevient libre.
+### Choix de conception
 
-## 5. Projection : service-disponibilites
+**Événements via Redis Streams.** Chaque type d'événement a son flux, et chaque service lit avec son propre groupe de consommateurs. Un événement est acquitté une fois traité, et un service arrêté rattrape à son retour ce qu'il a manqué. Après trois échecs, l'événement est déplacé dans un flux dédié pour ne pas bloquer le service.
 
-Ce service répond à la question : « quels terrains de foot à 5 sont libres demain soir à Paris ? »
-Il reçoit les événements des terrains et des réservations, et en fait une liste de créneaux d'une heure.
+**Données répliquées.** Le service de réservations garde une copie locale des terrains (tarif, statut actif) et des utilisateurs, mise à jour par événements. Il peut donc calculer un prix sans appeler le service des terrains, et continuer à fonctionner si celui-ci est arrêté.
 
-```json
-{
-  "CreneauDisponible": {
-    "idTerrain": "", "nomTerrain": "", "nomComplexe": "", "ville": "Paris", "format": "FOOT_5",
-    "date": "2026-11-05", "heureDebut": "19:00", "heureFin": "20:00", "tarif": 50,
-    "statut": "LIBRE | EN_ATTENTE | OCCUPE | INDISPONIBLE"
-  }
-}
+**Réservation en saga.** La réservation passe par plusieurs services sans transaction globale :
+
+1. Le joueur réserve : la réservation est créée `EN_ATTENTE` (`ReservationCreee`).
+2. Il paie : `PaiementReussi` ou `PaiementEchoue`.
+3. En cas de succès, la réservation devient `CONFIRMEE` et déclenche l'email et la mise à jour des créneaux.
+4. En cas d'échec, ou si le paiement n'arrive pas sous 15 minutes, la réservation est annulée et le créneau est libéré.
+
+**Projection pour la recherche.** `service-disponibilites` transforme les événements en une collection de créneaux d'une heure (terrain, date, heure, statut libre ou occupé), avec la ville et le format copiés dans chaque créneau. Une recherche est ainsi une simple lecture filtrée, sans jointure. Les résultats sont mis en cache 30 secondes dans Redis.
+
+**Protection contre la double réservation.** Un contrôle de chevauchement dans le service, doublé d'un index unique partiel dans MongoDB, empêche deux réservations actives sur le même créneau.
+
+## Structure du dépôt
+
+```
+footreservation/
+├── frontend/             # Application React
+├── backend/
+│   ├── commun/           # Bus d'événements, authentification, accès Mongo
+│   ├── services/         # Les 6 services
+│   └── scripts/          # Lancement local et données de démonstration
+└── docker-compose.yml
 ```
 
-- `TerrainCree` → création des créneaux (LIBRE)
-- `ReservationConfirmee` → créneau OCCUPE
-- `ReservationAnnulee` → créneau LIBRE
-- `TerrainDesactive` → créneaux INDISPONIBLE
+## Démarrage rapide
 
-**Requête :**
-```
-GET /creneaux-libres?ville=Paris&format=FOOT_5&date=2026-11-05&heureMin=19:00&heureMax=22:00
-```
-Les résultats sont gardés 30 secondes dans Redis.
-
-## 7. Lancer le projet
+Prérequis : Docker.
 
 ```bash
 docker compose up --build
 ```
+
 L'application est disponible sur http://localhost:3000.
 
-Structure du dépôt : `frontend/` (React), `backend/` (les 6 services), `docker-compose.yml`.
+Pour remplir l'application de comptes, de complexes, de terrains et de réservations de démonstration (services lancés) :
 
-## 8. Répartition
+```bash
+cd backend
+node scripts/donnees-demo.js
+```
 
-| Membre | Parties |
-|---|---|
-| Ricardo ESTEVES DIAS | service-utilisateurs, service-notifications |
-| Modibo Khane SISSOKO | service-terrains, pages gérant |
-| Achraf MIKIDADI | service-reservations, service-paiements |
-| Joris BRUSA | service-disponibilites, recherche, docker-compose |
+## Limites actuelles
+
+- Le paiement est simulé : aucun prestataire réel n'est branché.
+- Sans configuration SMTP, les emails s'affichent dans les logs au lieu d'être envoyés.
+- Si un service s'arrête entre l'écriture en base et la publication d'un événement, celui-ci est perdu (piste : *outbox pattern*).
+- Pas encore de tests automatisés.
+
+## Équipe
+
+Ricardo ESTEVES DIAS · Modibo Khane SISSOKO · Achraf MIKIDADI · Joris BRUSA
